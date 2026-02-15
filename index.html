@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Jeopardy 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+    <div class="bg-hearts">❤️</div>
+    
+    <div class="game-container">
+        <header>
+            <h1>Our Love Story</h1>
+            <div id="score-board">
+                <span class="score-label">PARTNER'S LOVE POINTS:</span>
+                <span class="score-value">$<span id="score">0</span></span>
+            </div>
+        </header>
+        <main id="jeopardy-board" class="grid"></main>
+    </div>
+
+    <div id="modal" class="hidden">
+        <div class="modal-content">
+            <div id="value-tag"></div>
+            <h2 id="question-text">Question?</h2>
+            <input type="text" id="answer-input" autocomplete="off" placeholder="I think it was...">
+            <div class="button-group">
+                <button id="submit-btn" class="btn-primary">SUBMIT</button>
+                <button id="steal-btn" class="btn-steal">👀 MY TURN</button>
+                <button id="close-btn" class="btn-secondary">PASS</button>
+            </div>
+            <p id="feedback"></p>
+        </div>
+    </div>
+
+    <div id="final-jeopardy-screen" class="hidden">
+        <div class="modal-content final-content">
+            <h1 class="glow-text">FINAL JEOPARDY</h1>
+            <h3 id="final-cat-display">CATEGORY: THE FUTURE</h3>
+            <div id="wager-area">
+                <p>How much of your $<span id="current-total">0</span> are you willing to bet on our love?</p>
+                <input type="number" id="final-wager-input" placeholder="Enter Wager">
+                <button id="lock-wager-btn" class="btn-primary">LOCK WAGER</button>
+            </div>
+            <div id="final-question-area" class="hidden">
+                <h2 id="final-question-text">The Question...</h2>
+                <input type="text" id="final-answer-input" placeholder="The big answer...">
+                <button id="final-submit-btn" class="btn-primary">SUBMIT FINAL ANSWER</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="win-screen" class="hidden">
+        <div class="win-content">
+            <div class="trophy">🌹</div>
+            <h1>GAME COMPLETE!</h1>
+            <p>Final Score: <span id="final-score">$0</span></p>
+            <h2 class="heart-text">You Win My Heart! ❤️</h2>
+            <button class="btn-primary" onclick="location.reload()">REPLAY</button>
+        </div>
+    </div>
+
+    <audio id="success-sound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+    <audio id="wrong-sound" src="https://www.soundjay.com/misc/sounds/fail-whammy-01.mp3"></audio>
+    <audio id="daily-double-sound" src="https://www.soundjay.com/button/sounds/button-10.mp3"></audio>
+    <audio id="clear-fanfare" src="https://www.soundjay.com/human/sounds/applause-01.mp3"></audio>
+    <audio id="final-jeopardy-music" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
